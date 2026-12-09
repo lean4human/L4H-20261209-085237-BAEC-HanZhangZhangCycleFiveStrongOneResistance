@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085237-BAEC-HanZhangZhangCycleFiveStrongOneResistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_5$ be the cycle on the vertices $\\mathbb{Z}/5\\mathbb{Z}$ with edges $\\{i,i+1\\}$. Its five-qubit graph state is\n$$\n|C_5\\rangle=\\frac{1}{\\sqrt{32}}\\sum_{x\\in\\{0,1\\}^5}(-1)^{\\sum_{i=0}^4 x_i x_{i+1}}|x\\rangle,\n$$\nwhere the subscripts are taken modulo $5$. For a set $J$ of lost qubits, let $\\rho_{\\bar J}=\\operatorname{Tr}_J(|C_5\\rangle\\langle C_5|)$.\n\nIs $|C_5\\rangle$ strongly $1$-resistant? The proposition asks whether the initial state is genuinely multipartite entangled, every $\\rho_{\\bar J}$ with $|J|=1$ is genuinely multipartite entangled, and every $\\rho_{\\bar J}$ with $|J|=2$ is fully separable.",
+          "title": "Han–Zhang–Zhang's question on strong 1-resistance of the five-cycle graph state",
+          "value": "The question determines whether every four-qubit marginal of this concrete five-qubit graph state retains genuine four-party entanglement. This tests a stronger form of persistence under loss than the entanglement established in Theorem 1."
+        },
+        "zh": {
+          "statement": "设 $C_5$ 是顶点集为 $\\mathbb{Z}/5\\mathbb{Z}$、边为 $\\{i,i+1\\}$ 的五环图。其五量子比特图态为\n$$\n|C_5\\rangle=\\frac{1}{\\sqrt{32}}\\sum_{x\\in\\{0,1\\}^5}(-1)^{\\sum_{i=0}^4 x_i x_{i+1}}|x\\rangle,\n$$\n其中下标按模 $5$ 计算。设 $J$ 为丢失的量子比特集合，记 $\\rho_{\\bar J}=\\operatorname{Tr}_J(|C_5\\rangle\\langle C_5|)$。\n\n问 $|C_5\\rangle$ 是否具有强 $1$-抗性，即初态具有真正多体纠缠，且对任意 $|J|=1$ 的 $J$，$\\rho_{\\bar J}$ 仍具有真正多体纠缠，并且对任意 $|J|=2$ 的 $J$，$\\rho_{\\bar J}$ 都完全可分。",
+          "title": "Han–Zhang–Zhang 的五环图态强 1-抗性问题",
+          "value": "此题确定这一具体五量子比特图态的每个四量子比特边缘态是否仍具有真正四体纠缠，从而刻画定理 1 所证明的纠缠在粒子丢失后能否以更强的形式保留下来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zicheng Han",
+          "Wanchen Zhang",
+          "Xiande Zhang"
+        ],
+        "locator": "arXiv:2606.08561v1, §VIII, Discussion, p. 8, the first open question beginning “Several open problems remain”, specifically the C₅ clause with m = 1. See §V, Eq. (4), p. 4, and Theorem 1, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Han, Zhang, and Zhang posed the strong-resistance question in §VIII. Their Theorem 1 proves ordinary 1-resistance, including full separability of every two-qubit-loss marginal. Zhang, Han, Shi, and Zhang introduced strong resistance in their 2025 paper. TrureTuring's fixed Lean declaration CycleFiveStrongOneResistance.result proves the three strong-resistance conditions for C₅.",
+        "revision": "db9cfe21360166bafe220d9d1c8e7dab1d446132",
+        "sha256": "30841843639f1c8ce8d05d8cb9c7fc19d8417ea573870d9c4ba08a7f034d1ec2"
+      },
+      "state": "preparing",
+      "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
+    }
+  }
 }
