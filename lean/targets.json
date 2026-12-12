@@ -30,11 +30,11 @@
           "Wanchen Zhang",
           "Xiande Zhang"
         ],
-        "locator": "arXiv:2606.08561v1, §VIII, Discussion, p. 8, the first open question beginning “Several open problems remain”, specifically the C₅ clause with m = 1. See §V, Eq. (4), p. 4, and Theorem 1, p. 5.",
+        "locator": "ArXiv preprint 2606.08561, version one. Section Eight, Discussion, page eight, the five-cycle clause with loss parameter one in the paragraph beginning “Several open problems remain”. See the unnumbered controlled Z preparation in Section Five on page four and Theorem One on page five.",
         "path": "README.md",
-        "prior_credit": "Han, Zhang, and Zhang posed the strong-resistance question in §VIII. Their Theorem 1 proves ordinary 1-resistance, including full separability of every two-qubit-loss marginal. Zhang, Han, Shi, and Zhang introduced strong resistance in their 2025 paper. TrureTuring's fixed Lean declaration CycleFiveStrongOneResistance.result proves the three strong-resistance conditions for C₅.",
-        "revision": "db9cfe21360166bafe220d9d1c8e7dab1d446132",
-        "sha256": "30841843639f1c8ce8d05d8cb9c7fc19d8417ea573870d9c4ba08a7f034d1ec2"
+        "prior_credit": "Zicheng Han, Wanchen Zhang, and Xiande Zhang posed the five-cycle strong-resistance question in Section Eight. Their Theorem One proves ordinary one-resistance, including full separability after every two-qubit loss. Wanchen Zhang, Zicheng Han, Fei Shi, and Xiande Zhang define strong resistance in their 2025 paper. The fixed Trureturing theorem proves genuine multipartite entanglement of the initial state and of every marginal after one qubit is lost, and full separability of every marginal after two qubits are lost.",
+        "revision": "e10e340fd10150618034148b7450c2961f26416a",
+        "sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d"
       },
       "state": "preparing",
       "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
