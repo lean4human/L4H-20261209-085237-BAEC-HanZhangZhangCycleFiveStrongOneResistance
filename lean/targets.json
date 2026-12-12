@@ -24,6 +24,30 @@
           "value": "此题确定这一具体五量子比特图态的每个四量子比特边缘态是否仍具有真正四体纠缠，从而刻画定理 1 所证明的纠缠在粒子丢失后能否以更强的形式保留下来。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial state gives the zero-loss condition. The marginal tests use exact cardinalities one and two. Each cut in a biseparable mixture has two nonempty sides.",
+        "correspondence": {
+          "conclusion": "The initial five-qubit state and each four-qubit marginal after one loss must be genuinely multipartite entangled. Each three-qubit marginal after two losses must be fully separable.",
+          "correspondence": "The normalized cyclic amplitudes give the state vector and its outer product gives the density matrix. A shared lost basis index in both matrix arguments implements the partial trace. The three target conjuncts apply the corresponding predicates.",
+          "definitions": "Section Two uses the partial trace for particle loss and convex mixtures of local density operators for full separability. Strong resistance uses genuine multipartite entanglement, expressed by excluding biseparable mixtures with term-dependent nontrivial cuts.",
+          "hypotheses": "The state is fixed by the unnumbered controlled Z preparation in Section Five on page four. Every vertex is a qubit, and the cyclic successor is taken modulo five.",
+          "reviewer": "site-review-ez1w8JIbszt7nu5VEF5t0_kOUocy_1YN3ZqkDrMNRZQ",
+          "scope": "The obligation is the five-cycle clause with loss parameter one. The six-cycle clause and the Discussion question on non-stabilizer pure states have separate source coordinates.",
+          "source_statement": "The first question in Section Eight on page eight asks the five-cycle and six-cycle cases separately. The five-cycle case sets the loss parameter to one."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix order and trace, finite sums and products, and real square root. The pinned Trureturing proof is a separate dependency of the proposed solution file.",
+        "domains": "The vertex type has five elements. Bit configurations give computational bases of the initial system, each lost subset and each retained complement. Density matrices are complex and convex weights are real.",
+        "evidence": {
+          "audit_sha256": "dc476701abeb6f64d91960f721cfeadef1ef48c452e2869755c9b566e86ecbf4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e4d25d71bc54282134a493981c40bd4f8ce44d758e402376ee542196852f224"
+        },
+        "nonvacuity": "The five-cycle has thirty-two computational basis configurations, five singleton loss sets and ten two-element loss sets. The convex weights sum to one, which rules out an empty decomposition.",
+        "preparer": "site-publication-e10e340fd10150618034148b7450c2961f26416a",
+        "reviewer": "site-review-ez1w8JIbszt7nu5VEF5t0_kOUocy_1YN3ZqkDrMNRZQ",
+        "source_sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d",
+        "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
+      },
       "source": {
         "authors": [
           "Zicheng Han",
@@ -36,7 +60,7 @@
         "revision": "e10e340fd10150618034148b7450c2961f26416a",
         "sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
     }
   }
