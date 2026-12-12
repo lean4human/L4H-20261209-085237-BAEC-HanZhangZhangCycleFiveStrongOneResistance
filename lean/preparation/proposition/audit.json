@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The successor of vertex four is zero, so the closing edge occurs once alongside the other four edges.",
+      "clause": "cycle-state",
+      "conclusion": "The exponent counts adjacent pairs of ones, matching the five controlled Z phases on the computational basis.",
+      "definitions": "The coefficient is the cyclic sign determined by adjacent occupied positions, divided by the square root of thirty-two.",
+      "dependencies": "The Lean definition uses Boolean occupation numbers, natural number modular reduction, complex powers and real square root.",
+      "hypotheses": "Each of the five factors is a qubit initially prepared in the plus state, with controlled Z applied along every cycle edge.",
+      "nonvacuity": "All thirty-two coefficients have magnitude one over the square root of thirty-two, yielding a normalized vector.",
+      "quantifiers": "The graph has five fixed vertices. Each Boolean configuration specifies one of the thirty-two basis coefficients.",
+      "scope_and_credit": "The graph and its controlled Z preparation are on page four in Section Five of Han, Zhang, and Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each vertex belongs to exactly one side of the lost and retained partition, and the join uses that side at every position.",
+      "clause": "partial-trace",
+      "conclusion": "Both matrix arguments use the same lost configuration in each summand, giving the diagonal sum that traces out those qubits.",
+      "definitions": "Joining bits fills lost positions from the summed configuration and retained positions from the respective matrix index.",
+      "dependencies": "The partial trace uses finite Boolean bases on the lost and retained subtypes and a finite sum of matrix entries.",
+      "hypotheses": "The input is the outer product of the fixed state with its adjoint. The lost and retained index sets partition the vertices.",
+      "nonvacuity": "One lost qubit gives two summands and two lost qubits give four summands for each pair of retained indices.",
+      "quantifiers": "For a given lost set and each pair of retained basis configurations, the sum ranges over all lost basis configurations.",
+      "scope_and_credit": "The reduction is on the complement of the lost set as defined in Section Two, subsection A, of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both empty-side cases are excluded, and mixed components may use different complementary vertex sets.",
+      "clause": "biseparability",
+      "conclusion": "The product of the restricted entries is the tensor product across that cut, and the sum gives the input density matrix.",
+      "definitions": "A biseparable matrix is an entrywise convex sum of products of density operators on the two sides of term-specific cuts.",
+      "dependencies": "The factors are positive semidefinite trace-one matrices, with Boolean configurations on the two cut sides as basis labels.",
+      "hypotheses": "Each weight is nonnegative, their total is one, and the two sides of each cut are nonempty.",
+      "nonvacuity": "Zero terms cannot have sum one. The five- and four-qubit domains each admit nontrivial cuts.",
+      "quantifiers": "The witnesses are a finite number of terms, real weights, and a cut with a density operator on each side for every term.",
+      "scope_and_credit": "This decomposition predicate implements the biseparability excluded by the genuinely multipartite requirement in the strong form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same criterion applies to the initial pure state and the generally mixed one-loss marginals.",
+      "clause": "genuine-entanglement",
+      "conclusion": "A genuinely multipartite entangled state admits no convex decomposition into products across potentially varying nontrivial cuts.",
+      "definitions": "The predicate is the negation of the full term-dependent biseparability predicate.",
+      "dependencies": "The declaration negates the previously defined biseparability predicate for the same vertex set and matrix.",
+      "hypotheses": "The inputs are the normalized initial pure-state density matrix and its four-qubit reduced density matrices.",
+      "nonvacuity": "There are nontrivial cuts on both domains, so the predicate excludes a substantive class of decompositions.",
+      "quantifiers": "Genuine multipartite entanglement excludes the existence of any biseparable decomposition of the specified matrix.",
+      "scope_and_credit": "The first Discussion question specifies genuine multipartite entanglement for the strong form and cites references thirteen and seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two losses the product ranges over the three retained vertices. Zero weights are permitted.",
+      "clause": "full-separability",
+      "conclusion": "The matrix agrees at every row and column with the mixture of completely factored local density operators.",
+      "definitions": "The entrywise product implements a tensor product of single-qubit density operators, followed by a convex sum over terms.",
+      "dependencies": "The predicate uses Mathlib matrix order and trace for the local density operators and finite products for tensor entries.",
+      "hypotheses": "Each factor is positive semidefinite of trace one, and the real weights are nonnegative with sum one.",
+      "nonvacuity": "The sum-one constraint requires a nonempty mixture, and three qubits give an eight-element computational basis.",
+      "quantifiers": "The witnesses specify finitely many terms and a single-qubit factor for every retained vertex in every term.",
+      "scope_and_credit": "Section Two, subsection A, defines full separability. Theorem One establishes it for every three-qubit marginal of the five-cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero qubits have been lost in this condition. The marginal clauses use one and two losses.",
+      "clause": "initial-genuine-entanglement",
+      "conclusion": "The first conjunct requires genuine multipartite entanglement of the entire five-qubit density matrix.",
+      "definitions": "The outer product of the normalized amplitude vector with its adjoint is the pure-state density operator.",
+      "dependencies": "The first conjunct applies the genuine-entanglement predicate to the Mathlib outer product used for both marginal clauses.",
+      "hypotheses": "The vector uses the five cyclic controlled Z phases and the normalization from the state definition.",
+      "nonvacuity": "The normalized vector has thirty-two basis amplitudes and the excluded decompositions involve nontrivial five-vertex cuts.",
+      "quantifiers": "The initial requirement concerns the one fixed five-cycle state prior to taking any partial trace.",
+      "scope_and_credit": "The initial genuine-entanglement condition is part of the strong-resistance definition of Zhang, Han, Shi, and Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows loss of any of the five vertices, including vertices zero and four at the indexing boundary.",
+      "clause": "all-single-losses",
+      "conclusion": "Each of the five four-qubit marginals must be genuinely multipartite entangled.",
+      "definitions": "Tracing out the subset yields a four-qubit state tested for absence of biseparable decompositions.",
+      "dependencies": "The clause composes the finite partial trace with the genuine-entanglement predicate on the retained subtype.",
+      "hypotheses": "The same fixed density matrix is used for all loss sets, with exactly one lost vertex in this conjunct.",
+      "nonvacuity": "All five singleton sets exist, and each retained four-vertex set has a sixteen-element computational basis.",
+      "quantifiers": "Every finite subset of the five vertices with exactly one element is included in the universal requirement.",
+      "scope_and_credit": "This is the strengthened surviving-entanglement requirement posed in the five-cycle clause of the first Discussion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both adjacent and nonadjacent lost pairs are included. A pair gives one loss set regardless of order.",
+      "clause": "all-double-losses",
+      "conclusion": "Every three-qubit marginal obtained by losing two qubits must be fully separable.",
+      "definitions": "The partial trace leaves three qubits, and full separability requires a convex mixture of products of three local density operators.",
+      "dependencies": "The finite partial trace sums over four lost basis configurations. The separability predicate uses the retained set.",
+      "hypotheses": "Each lost pair is a subset of the same five vertices and is traced from the same fixed density matrix.",
+      "nonvacuity": "There are ten two-element subsets, each leaving an eight-element retained computational basis.",
+      "quantifiers": "Every finite subset of the five vertices with exactly two elements is included in the universal requirement.",
+      "scope_and_credit": "Theorem One of Han, Zhang, and Zhang proves the two-loss condition, which is retained in the five-cycle strong-resistance question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e4d25d71bc54282134a493981c40bd4f8ce44d758e402376ee542196852f224",
+  "repository": "lean4human/L4H-20261209-085237-BAEC-HanZhangZhangCycleFiveStrongOneResistance",
+  "reviewer_operation": "site-review-ez1w8JIbszt7nu5VEF5t0_kOUocy_1YN3ZqkDrMNRZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page eight of Han, Zhang, and Zhang names the five-cycle and fixes the loss parameter to one in the first Discussion question. The frozen statement specifies the graph-state preparation, loss operation, and separability predicates, then states the initial, one-loss and two-loss conditions. The audit covers each definition and obligation. The six-cycle clause and the question on non-stabilizer pure states have their own source coordinates.",
+  "source_digest": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d",
+  "target_id": "proposition"
+}

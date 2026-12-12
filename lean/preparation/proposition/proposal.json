@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_5$ be the cycle on the vertices $\\mathbb{Z}/5\\mathbb{Z}$ with edges $\\{i,i+1\\}$. Its five-qubit graph state is\n$$\n|C_5\\rangle=\\frac{1}{\\sqrt{32}}\\sum_{x\\in\\{0,1\\}^5}(-1)^{\\sum_{i=0}^4 x_i x_{i+1}}|x\\rangle,\n$$\nwhere the subscripts are taken modulo $5$.",
+      "id": "cycle-state",
+      "lean_fragment": "noncomputable def HanZhangZhangC5.cycleState (x : Fin 5 → Bool) : ℂ :=\n  (-1 : ℂ) ^ (∑ i : Fin 5, (x i).toNat *\n    (x ⟨(i.val + 1) % 5, Nat.mod_lt _ (NeZero.pos 5)⟩).toNat) /\n    (Real.sqrt (2 ^ 5) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $J$ of lost qubits, let $\\rho_{\\bar J}=\\operatorname{Tr}_J(|C_5\\rangle\\langle C_5|)$.",
+      "id": "partial-trace",
+      "lean_fragment": "def HanZhangZhangC5.joinBits {V : Type} [DecidableEq V] (J : Finset V)\n    (z : J → Bool) (x : {v : V // v ∉ J} → Bool) (v : V) : Bool :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace out the qubits in J by summing over their common basis index. -/\nnoncomputable def HanZhangZhangC5.partialTrace {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → Bool) ({v : V // v ∉ J} → Bool) ℂ :=\n  fun x y => ∑ z : J → Bool,\n    ρ (HanZhangZhangC5.joinBits J z x) (HanZhangZhangC5.joinBits J z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Biseparable states are finite convex mixtures of states that are products across nontrivial bipartitions, with the bipartition allowed to vary between terms.",
+      "id": "biseparability",
+      "lean_fragment": "def HanZhangZhangC5.IsBiseparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (A : Fin k → Finset V)\n    (σ : (j : Fin k) → HanZhangZhangC5.DensityState (A j → Bool))\n    (τ : (j : Fin k) → HanZhangZhangC5.DensityState (↥((A j)ᶜ) → Bool)),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, (A j).Nonempty ∧ ((A j)ᶜ).Nonempty) ∧\n    ∀ x y, ρ x y = ∑ j, (p j : ℂ) *\n      (σ j).val (fun v => x v.val) (fun v => y v.val) *\n      (τ j).val (fun v => x v.val) (fun v => y v.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state is genuinely multipartite entangled if it is not biseparable.",
+      "id": "genuine-entanglement",
+      "lean_fragment": "def HanZhangZhangC5.IsGME {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ¬ HanZhangZhangC5.IsBiseparable ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fully separable state is a finite convex mixture of products of single-qubit density operators.",
+      "id": "full-separability",
+      "lean_fragment": "def HanZhangZhangC5.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A finite convex combination of products of single-qubit density matrices. -/\ndef HanZhangZhangC5.IsFullySeparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → HanZhangZhangC5.DensityState Bool),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposition asks whether the initial state is genuinely multipartite entangled,",
+      "id": "initial-genuine-entanglement",
+      "lean_fragment": "let ψ := HanZhangZhangC5.cycleState\n  let ρ := Matrix.vecMulVec ψ (star ψ)\n  HanZhangZhangC5.IsGME ρ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $\\rho_{\\bar J}$ with $|J|=1$ is genuinely multipartite entangled,",
+      "id": "all-single-losses",
+      "lean_fragment": "(∀ J : Finset (Fin 5), J.card = 1 →\n    HanZhangZhangC5.IsGME (HanZhangZhangC5.partialTrace ρ J))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $\\rho_{\\bar J}$ with $|J|=2$ is fully separable.",
+      "id": "all-double-losses",
+      "lean_fragment": "(∀ J : Finset (Fin 5), J.card = 2 →\n    HanZhangZhangC5.IsFullySeparable (HanZhangZhangC5.partialTrace ρ J))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e10e340fd10150618034148b7450c2961f26416a",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes a normalized five-qubit graph state and states all three requirements for strong one-resistance. It uses the same density matrix for the initial state and both families of loss marginals.",
+      "credit": "Zicheng Han, Wanchen Zhang, and Xiande Zhang posed the question in Section Eight and proved ordinary one-resistance in Theorem One. Wanchen Zhang, Zicheng Han, Fei Shi, and Xiande Zhang introduced strong resistance. The fixed Trureturing theorem gives an affirmative answer to the full five-cycle clause.",
+      "motivation": "The five-cycle graph state is known to retain entanglement after losing any one qubit. The question asks whether every resulting four-qubit state retains genuine entanglement among all four qubits.",
+      "statement": "Let $C_5$ be the cycle on the vertices $\\mathbb{Z}/5\\mathbb{Z}$ with edges $\\{i,i+1\\}$. Its five-qubit graph state is\n$$\n|C_5\\rangle=\\frac{1}{\\sqrt{32}}\\sum_{x\\in\\{0,1\\}^5}(-1)^{\\sum_{i=0}^4 x_i x_{i+1}}|x\\rangle,\n$$\nwhere the subscripts are taken modulo $5$. For a set $J$ of lost qubits, let $\\rho_{\\bar J}=\\operatorname{Tr}_J(|C_5\\rangle\\langle C_5|)$.\n\nIs $|C_5\\rangle$ strongly $1$-resistant? The proposition asks whether the initial state is genuinely multipartite entangled, every $\\rho_{\\bar J}$ with $|J|=1$ is genuinely multipartite entangled, and every $\\rho_{\\bar J}$ with $|J|=2$ is fully separable.",
+      "title": "Han–Zhang–Zhang's question on strong 1-resistance of the five-cycle graph state"
+    },
+    "zh": {
+      "contribution": "目标固定一个归一化的五量子比特图态，完整表达强一抗性的三项要求。初态和两类粒子丢失边缘态使用同一密度矩阵。",
+      "credit": "Zicheng Han、Wanchen Zhang 与 Xiande Zhang 在第八节提出该问，并在定理一证明普通一抗性。Wanchen Zhang、Zicheng Han、Fei Shi 与 Xiande Zhang 引入强抗性。固定版本的 Trureturing 定理肯定回答了完整的五环子问。",
+      "motivation": "五环图态丢失任一量子比特后已知仍有纠缠。原题进一步询问每个四量子比特边缘态是否仍具有真正四体纠缠。",
+      "statement": "设 $C_5$ 是顶点集为 $\\mathbb{Z}/5\\mathbb{Z}$、边为 $\\{i,i+1\\}$ 的五环图。其五量子比特图态为\n$$\n|C_5\\rangle=\\frac{1}{\\sqrt{32}}\\sum_{x\\in\\{0,1\\}^5}(-1)^{\\sum_{i=0}^4 x_i x_{i+1}}|x\\rangle,\n$$\n其中下标按模 $5$ 计算。设 $J$ 为丢失的量子比特集合，记 $\\rho_{\\bar J}=\\operatorname{Tr}_J(|C_5\\rangle\\langle C_5|)$。\n\n问 $|C_5\\rangle$ 是否具有强 $1$-抗性，即初态具有真正多体纠缠，且对任意 $|J|=1$ 的 $J$，$\\rho_{\\bar J}$ 仍具有真正多体纠缠，并且对任意 $|J|=2$ 的 $J$，$\\rho_{\\bar J}$ 都完全可分。",
+      "title": "Han–Zhang–Zhang 的五环图态强 1-抗性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085237-BAEC-HanZhangZhangCycleFiveStrongOneResistance",
+  "review_scope": {
+    "boundary_cases": "The initial state gives the zero-loss condition. The marginal tests use exact cardinalities one and two. Each cut in a biseparable mixture has two nonempty sides.",
+    "correspondence": {
+      "conclusion": "The initial five-qubit state and each four-qubit marginal after one loss must be genuinely multipartite entangled. Each three-qubit marginal after two losses must be fully separable.",
+      "correspondence": "The normalized cyclic amplitudes give the state vector and its outer product gives the density matrix. A shared lost basis index in both matrix arguments implements the partial trace. The three target conjuncts apply the corresponding predicates.",
+      "definitions": "Section Two uses the partial trace for particle loss and convex mixtures of local density operators for full separability. Strong resistance uses genuine multipartite entanglement, expressed by excluding biseparable mixtures with term-dependent nontrivial cuts.",
+      "hypotheses": "The state is fixed by the unnumbered controlled Z preparation in Section Five on page four. Every vertex is a qubit, and the cyclic successor is taken modulo five.",
+      "reviewer": "site-review-ez1w8JIbszt7nu5VEF5t0_kOUocy_1YN3ZqkDrMNRZQ",
+      "scope": "The obligation is the five-cycle clause with loss parameter one. The six-cycle clause and the Discussion question on non-stabilizer pure states have separate source coordinates.",
+      "source_statement": "The first question in Section Eight on page eight asks the five-cycle and six-cycle cases separately. The five-cycle case sets the loss parameter to one."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix order and trace, finite sums and products, and real square root. The pinned Trureturing proof is a separate dependency of the proposed solution file.",
+    "domains": "The vertex type has five elements. Bit configurations give computational bases of the initial system, each lost subset and each retained complement. Density matrices are complex and convex weights are real.",
+    "nonvacuity": "The five-cycle has thirty-two computational basis configurations, five singleton loss sets and ten two-element loss sets. The convex weights sum to one, which rules out an empty decomposition.",
+    "preparer": "site-publication-e10e340fd10150618034148b7450c2961f26416a",
+    "reviewer": "site-review-ez1w8JIbszt7nu5VEF5t0_kOUocy_1YN3ZqkDrMNRZQ",
+    "source_sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d",
+    "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zicheng Han",
+      "Wanchen Zhang",
+      "Xiande Zhang"
+    ],
+    "locator": "ArXiv preprint 2606.08561, version one. Section Eight, Discussion, page eight, the five-cycle clause with loss parameter one in the paragraph beginning “Several open problems remain”. See the unnumbered controlled Z preparation in Section Five on page four and Theorem One on page five.",
+    "path": "README.md",
+    "prior_credit": "Zicheng Han, Wanchen Zhang, and Xiande Zhang posed the five-cycle strong-resistance question in Section Eight. Their Theorem One proves ordinary one-resistance, including full separability after every two-qubit loss. Wanchen Zhang, Zicheng Han, Fei Shi, and Xiande Zhang define strong resistance in their 2025 paper. The fixed Trureturing theorem proves genuine multipartite entanglement of the initial state and of every marginal after one qubit is lost, and full separability of every marginal after two qubits are lost.",
+    "revision": "e10e340fd10150618034148b7450c2961f26416a",
+    "sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d"
+  },
+  "source_digest": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d",
+  "sources": {
+    "README.md": {
+      "sha256": "5ef027fc1f353c89b006cdfa55ddf0c7bf7f10fe66356b33a5c056d4044a3e4d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A positive semidefinite complex matrix of trace one. -/\ndef HanZhangZhangC5.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A finite convex combination of products of single-qubit density matrices. -/\ndef HanZhangZhangC5.IsFullySeparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → HanZhangZhangC5.DensityState Bool),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- A finite convex combination of products across nontrivial bipartitions.\nThe bipartition may vary with the term. -/\ndef HanZhangZhangC5.IsBiseparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (A : Fin k → Finset V)\n    (σ : (j : Fin k) → HanZhangZhangC5.DensityState (A j → Bool))\n    (τ : (j : Fin k) → HanZhangZhangC5.DensityState (↥((A j)ᶜ) → Bool)),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, (A j).Nonempty ∧ ((A j)ᶜ).Nonempty) ∧\n    ∀ x y, ρ x y = ∑ j, (p j : ℂ) *\n      (σ j).val (fun v => x v.val) (fun v => y v.val) *\n      (τ j).val (fun v => x v.val) (fun v => y v.val)\n\n/-- Genuine multipartite entanglement excludes biseparable decompositions. -/\ndef HanZhangZhangC5.IsGME {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ¬ HanZhangZhangC5.IsBiseparable ρ\n\n/-- Combine bit configurations on the lost and retained qubits. -/\ndef HanZhangZhangC5.joinBits {V : Type} [DecidableEq V] (J : Finset V)\n    (z : J → Bool) (x : {v : V // v ∉ J} → Bool) (v : V) : Bool :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace out the qubits in J by summing over their common basis index. -/\nnoncomputable def HanZhangZhangC5.partialTrace {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → Bool) ({v : V // v ∉ J} → Bool) ℂ :=\n  fun x y => ∑ z : J → Bool,\n    ρ (HanZhangZhangC5.joinBits J z x) (HanZhangZhangC5.joinBits J z y)\n\n/-- The normalized cyclic controlled-Z amplitudes on five qubits. -/\nnoncomputable def HanZhangZhangC5.cycleState (x : Fin 5 → Bool) : ℂ :=\n  (-1 : ℂ) ^ (∑ i : Fin 5, (x i).toNat *\n    (x ⟨(i.val + 1) % 5, Nat.mod_lt _ (NeZero.pos 5)⟩).toNat) /\n    (Real.sqrt (2 ^ 5) : ℂ)\n\n/-- The five-cycle clause in Han, Zhang and Zhang, arXiv:2606.08561v1, §VIII. -/\ndef wishpool_target_prop : Prop :=\n  let ψ := HanZhangZhangC5.cycleState\n  let ρ := Matrix.vecMulVec ψ (star ψ)\n  HanZhangZhangC5.IsGME ρ ∧\n  (∀ J : Finset (Fin 5), J.card = 1 →\n    HanZhangZhangC5.IsGME (HanZhangZhangC5.partialTrace ρ J)) ∧\n  (∀ J : Finset (Fin 5), J.card = 2 →\n    HanZhangZhangC5.IsFullySeparable (HanZhangZhangC5.partialTrace ρ J))\n",
+    "state": "preparing",
+    "target_digest": "d21ba60e54e70afa2132e3837bd46e22168b7531560b0ace089675748a75227f"
+  },
+  "target_id": "proposition"
+}
